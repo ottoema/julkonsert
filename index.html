@@ -90,6 +90,16 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .psec{margin-top:22px}
 .psec h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:4px;background:var(--slate);color:#fff;border-left:5px solid var(--gold);font:500 17px/1.2 Montserrat,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .psec h3 small{font:500 13px Karla,system-ui,sans-serif;color:var(--gold);text-transform:none;letter-spacing:0;white-space:nowrap}
+.snote{margin:0 0 6px;padding:10px 14px;border-left:4px solid var(--gold);background:var(--ambbg);border-radius:4px;font-size:15px}
+.srow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow .st{font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold2);font-size:15px;line-height:1.35}
+.srow .sn{font-weight:600;line-height:1.3}
+.srow ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}
+.srow li{margin:1px 0}
+.srow .sm{font-size:13px;color:var(--mut);font-style:italic;margin-top:4px}
+.srow.now{background:var(--ambbg);border-left:5px solid var(--gold);border-radius:4px;padding-left:8px}
+.srow.now .st::after{content:"NU";display:block;font-size:11px;letter-spacing:1px;color:var(--gold2)}
 .pnone{margin:4px 0 10px;padding:0 4px;font-size:14px;color:var(--mut)}
 @media(max-width:560px){
  body{font-size:16px}
@@ -97,7 +107,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
  .stats{font-size:13px;gap:4px 14px}
  nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);background:var(--card);box-shadow:0 -4px 16px rgb(0 0 0/.06);padding-bottom:env(safe-area-inset-bottom)}
  nav .wrap{padding:0 4px}
- .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px 0;overflow:visible}
+ .tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px 0;overflow:visible}
  .tabs a{flex-direction:column;justify-content:center;gap:1px;padding:6px 0;min-height:52px;font-size:12px;letter-spacing:.3px}
  .tabs .l{display:none}.tabs .s{display:block}
  .tabs small{font-size:11px}
@@ -108,6 +118,8 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
  .tn{font-size:16.5px}
  .btns{gap:8px}.btns button{flex:1;min-height:48px;font-size:13px}
  .psec h3{font-size:15px}
+ .srow{grid-template-columns:58px minmax(0,1fr);gap:2px 8px}
+ .srow .st{font-size:14px}
  #psel{flex:1}
 }
 </style>
@@ -135,6 +147,87 @@ const RAW={
 "Sofi":["Kolla biljetter","Bakre delen av kyrkan;Njut av konserten","Kolla biljetter","Njut av konserten","Flytta stolar;Gradänger"],
 "Otto":["Publikvärd i salen","Intal + klockringning;Rigga för orkester;Spela","Publikvärd i salen","Intal + klockringning;Rigga för orkester;Spela","*Packa ihop orkester;Köra grejer"]
 };
+// Körschema (från Google-dokumentet "KÖRSCHEMA JULKONSERT 2026").
+// Varje rad: [tid, rubrik, detaljer (";"-separerade), not/instrument, ansvariga/utförande (","-separerade)]
+const SCHEMA_DATE="2026-12-05";
+const SCHEMA_NOTE="Johannebergskyrkan, lördag 5 december 2026. Mia Högfelt Rudervall är general bakom dörren.";
+const SCHEMA=[
+{h:"Lördag – riggning",rows:[
+ ["12.00","Ljudriggning","Mikrofonerna på plats hemma hos Patrik","","Ljud"],
+ ["12.00","På plats i kyrkan – riggning orkester","Glöm inte mickar!","","PWT,Ljud"]]},
+{h:"Styrelsen & hjälpföräldrar",rows:[
+ ["13.00","Styrelsen samlas","","",""],
+ ["13.15","Körföräldrar senast på plats i huset","Ingång från sidoingången","","Mia"],
+ ["14.00","Körföräldrainfo i sakristian","Mia och Maria L pratar med VH:arna","","Mia,Maria L"],
+ ["17.00","Körföräldrainfo i sakristian","","",""]]},
+{h:"Orkester",rows:[
+ ["13.00","Orkestern på plats, stämd och spelklar","I'm dreaming of home (stråk);Jul, jul (stråk);Carol of the bells;Merry Christmas;Star Carol;Hallelujakören","","PWT,KRM,VTL"],
+ ["13.40","Barnen går tyst på plats i stora slutformationen","","",""],
+ ["13.40","Paus orkester","","",""],
+ ["13.45","Uppsjungning","","","Alla"],
+ ["14.00","Kör- och orkesterrepetition","","",""]]},
+{h:"Högstadiet",rows:[
+ ["12.45","7–9D sista tid att anlända","Kommer från sidan och lägger kläderna på plats;Tjejer: stora salen;Killar: personalrummet","Klf prickar av",""],
+ ["12.50","Uppsjungning 7–9D i sidosalen","","","PWT,KRM"],
+ ["13.00–13.23","Flickkören repar i sidosalen","Killarna vilar innan 8–9D repar inne i kyrkan","","KRM"],
+ ["13.40–13.52","Julsång/Alfvén – 8–9D repeterar i koret","","",""],
+ ["13.57","7D går på plats i koret","","",""],
+ ["14.00","Alla på plats i koret","","",""],
+ ["14.45","Gosskören repar med orkestern","Därefter byter de om / toa / paus","",""]]},
+{h:"Mellanstadiet",rows:[
+ ["13.30","4–6D absolut sista tid att komma till kyrkan","Eleverna kommer via sidoingången;Lägg ifrån dig kläder, häng upp lucialinne på utsatt plats;Senast på plats i omklädningsrummen;4–5D tjejer: rummet bredvid 7–9D, vid skjutdörren;6D tjejer: rummet intill;Killar: personalrummet","Klf prickar av och hjälper till",""],
+ ["13.40","4–6D uppsjungning i sidosalen","I de olika konsertleden","","VTL,KRM"],
+ ["13.57","4–6D går på plats i koret i tystnad","6D först, sedan 5D, sist 4D","",""],
+ ["14.00","Orkesterrep","","",""],
+ ["14.45","4–6D:s tjejer går till omklädningsrummen","Gosskören 4–6D repar sina två stycken","",""]]},
+{h:"Repetition kör & orkester",rows:[
+ ["14.00","Jul, jul","","","Alla,VTL"],
+ ["14.08","Carol of the bells","","","Alla,KRM"],
+ ["14.16","Merry Christmas","","","Alla,KRM"],
+ ["14.25","Star Carol","4D går och byter om (förutom killarna)","","Alla,PWT"],
+ ["14.35","Halleluja","Alla går tyst ut utom gosskören","","5–9D,PWT"],
+ ["14.45","I'm dreaming of home","","Stråk","Gosskören,PWT"],
+ ["14.52","Jag såg tre skepp","","Orgel, kontra, flöjt, klarinett","Gosskören,PWT"],
+ ["ca 15.00","Paus orkester/ungdomarna","Toa, matsäck, omklädning;Kaffe till orkestern i sidosalen","",""]]},
+{h:"Inför konserten",rows:[
+ ["ca 15.05","Klartecken för publikinsläpp","","",""],
+ ["15.27","Flickkören står på plats vid altaret","Övriga på plats i lucialedet i sidosalen","Klassföreståndarna striktar upp","Alla klasser"],
+ ["","Innan start","Mia kollar att brandvakterna är på plats;Check: Kicki är redo med flickkören;Check: Patrik på plats längst bak","","Mia"],
+ ["15.30","Klartecken för klockringning till vaktmästaren","Ljuset ner;Lucia på plats;Klartecken till Otto","","Mia"]]},
+{h:"Konsert 1 – Luciadelen",sub:"15.30",rows:[
+ ["15.30","Välkommen","Info: nödutgångar;Info: sökningar;Info: mobiltelefoner","","Otto"],
+ ["","Klockringning 1 minut","","Signal till vaktmästaren","Victor"],
+ ["","Stig in Lucia","","","Flickkören,Kicki"],
+ ["","Jungfru Lucia","Under andra versen: luciakronan tänds av Mia i sidorummet innan ingång","Bakom koret","Flickkören,Kicki,Mia"],
+ ["","Sankta Lucia m.fl.","Luciatåget börjar – Iris går in på sångstart och väntar in flickkören med sitt följe;Mia håller koll ifall något händer – beredskap;Brandvakterna håller superkoll;En stol markerar var de ska gå runt på väg ut (Mia)","Kicki dirigerar, Patrik dirigerar bakifrån","Flickkören,Kicki,Patrik"],
+ ["","Kort paus","Styrelsen ställer fram stolar till orkestern;Två psalmer","","Gabriel Bengtsson"]]},
+{h:"Konsert 1 – Juldelen",rows:[
+ ["","Förberedelser","Stråkorkester på plats, stämning med pianot;4–5D:s flickor sitter på sina platser i bänkarna;Herr-/gosskören ställer sig i konsertordning: gossarna i sidosalen, herrarna i sakristian;Går in snyggt i kyrkan","",""],
+ ["","Jag såg tre skepp","","Orgel, kontra, ev. flöjt","Gosskören"],
+ ["","I'm dreaming of home","8 & 9D:s övriga gör sig i ordning för entré i sidosalen;7D:s herrar ut genom sakristian;4–5D:s gossar till bänkarna;6D:s gossar ut genom sakristian;8–9D:s övriga går in","Stråkorkester","Gosskören"],
+ ["","Julsång/Alfvén","7D:s flickkör ställer sig för ingång från sidosalen;I applåden: 8–9D:s flickkör stannar kvar och hittar sina platser;I applåden: 8 & 9D:s killar går ut genom sakristian;I applåden: 7D:s flickkör går in från sidosalen","A cappella","8–9D,PWT"],
+ ["","Det brinner en stjärna","4D ställer sig i ordning i sidosalen i konsertled, redo att gå in efter;I applåden börjar flickkören gå ut: de två övre leden ut genom sakristian;Främre ledet går ut mot sidosalen och möter 4D i dörren","A cappella","Flickkören,KRM"],
+ ["","Julprassel","7D ställer sig i ordning i sidosalen;I applåden: 5D ställer sig upp redo att gå upp;4D går till sina platser;5 & 7D går på plats","Piano, bas","4D,PWT"],
+ ["","Christmas is","Under sången ställer sig 6D i konsertled i lilla salen;Vid applåden: 7D ut genom sakristian;6D in från sidosalen;5D går till sina platser","Piano, kontra, gitarr","5 & 7D,VTL"],
+ ["","All on this silent night","9D gör sig i ordning för entré från sakristian;I applåden: 6D ut i lilla salen;9D gör entré från sakristian","Piano, cello","6D,VTL"],
+ ["","It's beginning","","Piano","9D,PWT"],
+ ["","Song of the Crib","9D hittar sina platser;6–8D ställer sig i ordning för entré: 7D närmast väggen i lilla salen i konsertled, 6D framför i konsertled;8D ställer upp i sakristian;7D och 8D går in samtidigt, sedan 6D","","9D,PWT"]]},
+{h:"Konsert 1 – Final",rows:[
+ ["","Orkestern stämmer","När orkestern stämmer går klasserna in och hittar sin placering som i luciatåget på scenen;9D går upp till sina platser;8D in från sakristian i rask takt;7D och 6D i parallella led in från sidosalen;4–5D reser sig upp snyggt tillsammans och tar plats","","PWT,9D"],
+ ["","Star Carol","","","Alla,PWT"],
+ ["","Merry Christmas","","","Alla,KRM"],
+ ["","Carol of the bells","","","7–9D,KRM"],
+ ["","Jul, jul","","","6–9D,VTL"],
+ ["","Hallelujakören","","","PWT"],
+ ["","Efter konserten","Eleverna går till sina omklädningsrum;Fika/matsäck","",""]]},
+{h:"Mellan & Konsert 2",sub:"18.00",rows:[
+ ["17.00","Information hjälpföräldrar","","",""],
+ ["17.55","Ställa sig i ordning","","",""],
+ ["18.00","Konsert 2","Som konsert 1 ovan","",""]]},
+{h:"Efter",rows:[
+ ["","Rummen i ordning","Klassföreståndare/hjälpföräldrar ser till att klassens rum är i ordning när vi lämnar kyrkan","",""],
+ ["","Återställa stolhögar","Vaktmästaren visar hur det ska göras","","Styrelsen"]]}
+];
 const INFO={"njut av konserten":"Njuter av konserten","spela":"Spelar"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -163,8 +256,8 @@ const S=id=>st[id]?.s||0;
 const hm=t=>new Date(t).toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"});
 const phaseName=k=>PHASES.find(p=>p[0]===k)[1];
 
-const VIEWS=[...PHASES,["person","Per person"]];
-const SHORT={innan:"Innan",k1:"15:30",mellan:"Mellan",k2:"18:00",efter:"Efter",person:"Person"};
+const VIEWS=[["schema","Körschema"],...PHASES,["person","Per person"]];
+const SHORT={schema:"Schema",innan:"Innan",k1:"15:30",mellan:"Mellan",k2:"18:00",efter:"Efter",person:"Person"};
 const viewOf=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:"innan"};
 
 function count(list){let k=0,d=0;for(const t of list){const s=S(t.id);if(s===1)k++;else if(s===2)d++}return{k,d,n:list.length}}
@@ -179,6 +272,23 @@ function card(t,showPhase){
     <div class="btns"><button class="b1" data-id="${esc(t.id)}" data-s="1" aria-pressed="${s===1}">Under kontroll</button><button class="b2" data-id="${esc(t.id)}" data-s="2" aria-pressed="${s===2}">Klar</button></div></div>`;
 }
 
+// Tid "13.00", "ca 15.05" eller "13.00–13.23" → minuter (starttid)
+const mins=t=>{const m=/(\d{1,2})\.(\d{2})/.exec(t);return m?+m[1]*60+ +m[2]:null};
+function schemaView(){
+  const now=new Date(),today=now.toLocaleDateString("sv-SE")===SCHEMA_DATE,nm=now.getHours()*60+now.getMinutes();
+  // Markera senast passerade tidpunkt som "nu" (bara på konsertdagen)
+  let cur=-1;
+  if(today){const ts=SCHEMA.flatMap(x=>x.rows.map(r=>mins(r[0]))).filter(x=>x!=null&&x<=nm);if(ts.length)cur=Math.max(...ts)}
+  const list=v=>v?v.split(";").map(x=>`<li>${esc(x)}</li>`).join(""):"";
+  return `<div class="bar"><h2>Körschema</h2></div><p class="snote">${esc(SCHEMA_NOTE)}</p>`+SCHEMA.map(sec=>
+    `<section class="psec"><h3><span>${esc(sec.h)}</span>${sec.sub?`<small>${esc(sec.sub)}</small>`:""}</h3>`+
+    sec.rows.map(([t,n,d,m,w])=>{
+      const now=cur>=0&&mins(t)===cur;
+      return `<div class="srow${now?" now":""}"><div class="st">${esc(t)}</div><div><div class="sn">${esc(n)}</div>`+
+        (d?`<ul>${list(d)}</ul>`:"")+(m?`<div class="sm">${esc(m)}</div>`:"")+
+        (w?`<div class="ppl">${w.split(",").map(p=>`<span class="chip">${esc(p.trim())}</span>`).join("")}</div>`:"")+`</div></div>`}).join("")+
+    `</section>`).join("");
+}
 function render(){
   const v=viewOf();
   const all=count(tasks);
@@ -190,14 +300,16 @@ function render(){
     `<span>Kvar <b>${all.n-all.d-all.k}</b> av ${all.n}</span>`;
   document.getElementById("tabs").innerHTML=VIEWS.map(([k,l])=>{
     let c="";
-    if(k!=="person"){const x=count(tasks.filter(t=>t.phase===k));c=`<small>${x.d}/${x.n}</small>`}
+    if(k!=="person"&&k!=="schema"){const x=count(tasks.filter(t=>t.phase===k));c=`<small>${x.d}/${x.n}</small>`}
     return `<a href="#${k}"${k===v?' aria-current="page"':""}><span class="l">${esc(l)}</span><span class="s">${SHORT[k]}</span>${c}</a>`}).join("");
 
   const tog=`<label class="tog"><input type="checkbox" id="hide"${hideDone?" checked":""}> Dölj klara</label>`;
   const filt=l=>hideDone?l.filter(t=>S(t.id)!==2):l;
   const sorted=l=>[...l].sort((a,b)=>(!!b.rep-!!a.rep));
   let h="";
-  if(v==="person"){
+  if(v==="schema"){
+    h=schemaView();
+  }else if(v==="person"){
     const secs=PHASES.map(([pk,pl])=>{
       const all=tasks.filter(t=>t.phase===pk&&t.people.includes(person));
       const l=filt(sorted(all));
@@ -239,6 +351,7 @@ rb.addEventListener("click",()=>{
   armT=setTimeout(()=>{rb.classList.remove("armed");rb.textContent="Nollställ allt"},4000);
 });
 addEventListener("hashchange",()=>{render();scrollTo({top:0})});
+setInterval(()=>{if(viewOf()==="schema")render()},60000);
 render();
 }
 </script>
