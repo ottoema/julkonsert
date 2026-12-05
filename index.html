@@ -100,6 +100,34 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .srow .sm{font-size:13px;color:var(--mut);font-style:italic;margin-top:4px}
 .srow.now{background:var(--ambbg);border-left:5px solid var(--gold);border-radius:4px;padding-left:8px}
 .srow.now .st::after{content:"NU";display:block;font-size:11px;letter-spacing:1px;color:var(--gold2)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;border:0;background:var(--card);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.seg button[aria-pressed=true]{background:var(--gold2);color:#fff}
+.tlw{overflow-x:auto;margin:10px -4px 0;padding:0 4px 8px;-webkit-overflow-scrolling:touch}
+.tl{display:flex;min-width:620px}
+.tlax{flex:none;width:46px;position:relative}
+.tlax span{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tlax span.h{color:var(--ink);font-weight:700}
+.tll{flex:1;min-width:0;border-left:1px solid var(--line)}
+.tll h4{margin:0;height:34px;display:flex;align-items:center;justify-content:center;padding:0 4px;background:var(--slate);color:#fff;font:500 12px/1.1 Montserrat,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px;text-align:center;border-bottom:3px solid var(--gold)}
+.tlb{position:relative;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 90px)}
+.tlax .tlb{background:none}
+.tb{position:absolute;padding:1px 2px;display:block;text-decoration:none;color:inherit}
+.tb>div{height:100%;overflow:hidden;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:3px;padding:1px 5px;font-size:12px;line-height:14px}
+.tb b{font-variant-numeric:tabular-nums;color:var(--gold2);margin-right:4px}
+.tb.big>div{background:var(--slate);color:#fff;border-color:var(--slate);border-left-color:var(--gold);font-size:13px;line-height:16px;padding:4px 7px}
+.tb.big b{color:var(--gold)}
+.tb.ov>div{padding-top:36px}
+.tb.unc>div{border-bottom-style:dashed;border-bottom-width:2px;-webkit-mask:linear-gradient(#000 70%,#0005)}
+.tb.past>div{opacity:.5}
+.tb.on>div{background:var(--ambbg);border-color:var(--gold);outline:2px solid var(--gold)}
+.tb.big.on>div{background:var(--slate)}
+.tb:hover>div{border-color:var(--gold2)}
+.tlnow{position:absolute;left:0;right:0;height:0;border-top:2px solid #b3261e;z-index:1;pointer-events:none}
+.tlnow::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#b3261e}
+.tlfoot{font-size:13px;color:var(--mut);margin-top:8px}
+.srow.flash{animation:fl 1.6s}
+@keyframes fl{0%,40%{background:var(--ambbg)}}
 .pnone{margin:4px 0 10px;padding:0 4px;font-size:14px;color:var(--mut)}
 @media(max-width:560px){
  body{font-size:16px}
@@ -148,25 +176,26 @@ const RAW={
 "Otto":["Publikvärd i salen","Intal + klockringning;Rigga för orkester;Spela","Publikvärd i salen","Intal + klockringning;Rigga för orkester;Spela","*Packa ihop orkester;Köra grejer"]
 };
 // Körschema (från Google-dokumentet "KÖRSCHEMA JULKONSERT 2026").
-// Varje rad: [tid, rubrik, detaljer (";"-separerade), not/instrument, ansvariga/utförande (","-separerade)]
+// Varje rad: [tid, rubrik, detaljer (";"-separerade), not/instrument, ansvariga/utförande (","-separerade), ev. sluttid ("?" = ungefärlig)]
+// lane = kolumn i tidslinjen; tl = egna block i tidslinjen (då visas avsnittets rader utan tid bara i listan)
 const SCHEMA_DATE="2026-12-05";
 const SCHEMA_NOTE="Johannebergskyrkan, lördag 5 december 2026. Mia Högfelt Rudervall är general bakom dörren.";
 const SCHEMA=[
-{h:"Lördag – riggning",rows:[
+{h:"Lördag – riggning",lane:"Styrelse & ljud",rows:[
  ["12.00","Ljudriggning","Mikrofonerna på plats hemma hos Patrik","","Ljud"],
  ["12.00","På plats i kyrkan – riggning orkester","Glöm inte mickar!","","PWT,Ljud"]]},
-{h:"Styrelsen & hjälpföräldrar",rows:[
+{h:"Styrelsen & hjälpföräldrar",lane:"Styrelse & ljud",rows:[
  ["13.00","Styrelsen samlas","","",""],
  ["13.15","Körföräldrar senast på plats i huset","Ingång från sidoingången","","Mia"],
  ["14.00","Körföräldrainfo i sakristian","Mia och Maria L pratar med VH:arna","","Mia,Maria L"],
  ["17.00","Körföräldrainfo i sakristian","","",""]]},
-{h:"Orkester",rows:[
+{h:"Orkester",lane:"Orkester",rows:[
  ["13.00","Orkestern på plats, stämd och spelklar","I'm dreaming of home (stråk);Jul, jul (stråk);Carol of the bells;Merry Christmas;Star Carol;Hallelujakören","","PWT,KRM,VTL"],
  ["13.40","Barnen går tyst på plats i stora slutformationen","","",""],
  ["13.40","Paus orkester","","",""],
  ["13.45","Uppsjungning","","","Alla"],
- ["14.00","Kör- och orkesterrepetition","","",""]]},
-{h:"Högstadiet",rows:[
+ ["14.00","Kör- och orkesterrepetition","","","","15.00"]]},
+{h:"Högstadiet",lane:"Högstadiet",rows:[
  ["12.45","7–9D sista tid att anlända","Kommer från sidan och lägger kläderna på plats;Tjejer: stora salen;Killar: personalrummet","Klf prickar av",""],
  ["12.50","Uppsjungning 7–9D i sidosalen","","","PWT,KRM"],
  ["13.00–13.23","Flickkören repar i sidosalen","Killarna vilar innan 8–9D repar inne i kyrkan","","KRM"],
@@ -174,13 +203,13 @@ const SCHEMA=[
  ["13.57","7D går på plats i koret","","",""],
  ["14.00","Alla på plats i koret","","",""],
  ["14.45","Gosskören repar med orkestern","Därefter byter de om / toa / paus","",""]]},
-{h:"Mellanstadiet",rows:[
+{h:"Mellanstadiet",lane:"Mellanstadiet",rows:[
  ["13.30","4–6D absolut sista tid att komma till kyrkan","Eleverna kommer via sidoingången;Lägg ifrån dig kläder, häng upp lucialinne på utsatt plats;Senast på plats i omklädningsrummen;4–5D tjejer: rummet bredvid 7–9D, vid skjutdörren;6D tjejer: rummet intill;Killar: personalrummet","Klf prickar av och hjälper till",""],
  ["13.40","4–6D uppsjungning i sidosalen","I de olika konsertleden","","VTL,KRM"],
  ["13.57","4–6D går på plats i koret i tystnad","6D först, sedan 5D, sist 4D","",""],
  ["14.00","Orkesterrep","","",""],
  ["14.45","4–6D:s tjejer går till omklädningsrummen","Gosskören 4–6D repar sina två stycken","",""]]},
-{h:"Repetition kör & orkester",rows:[
+{h:"Repetition kör & orkester",lane:"Gemensamt",rows:[
  ["14.00","Jul, jul","","","Alla,VTL"],
  ["14.08","Carol of the bells","","","Alla,KRM"],
  ["14.16","Merry Christmas","","","Alla,KRM"],
@@ -189,12 +218,12 @@ const SCHEMA=[
  ["14.45","I'm dreaming of home","","Stråk","Gosskören,PWT"],
  ["14.52","Jag såg tre skepp","","Orgel, kontra, flöjt, klarinett","Gosskören,PWT"],
  ["ca 15.00","Paus orkester/ungdomarna","Toa, matsäck, omklädning;Kaffe till orkestern i sidosalen","",""]]},
-{h:"Inför konserten",rows:[
+{h:"Inför konserten",lane:"Gemensamt",rows:[
  ["ca 15.05","Klartecken för publikinsläpp","","",""],
  ["15.27","Flickkören står på plats vid altaret","Övriga på plats i lucialedet i sidosalen","Klassföreståndarna striktar upp","Alla klasser"],
  ["","Innan start","Mia kollar att brandvakterna är på plats;Check: Kicki är redo med flickkören;Check: Patrik på plats längst bak","","Mia"],
  ["15.30","Klartecken för klockringning till vaktmästaren","Ljuset ner;Lucia på plats;Klartecken till Otto","","Mia"]]},
-{h:"Konsert 1 – Luciadelen",sub:"15.30",rows:[
+{h:"Konsert 1 – Luciadelen",sub:"15.30",lane:"Gemensamt",tl:[["15.30","17.00?","Konsert 1"]],rows:[
  ["15.30","Välkommen","Info: nödutgångar;Info: sökningar;Info: mobiltelefoner","","Otto"],
  ["","Klockringning 1 minut","","Signal till vaktmästaren","Victor"],
  ["","Stig in Lucia","","","Flickkören,Kicki"],
@@ -220,10 +249,10 @@ const SCHEMA=[
  ["","Jul, jul","","","6–9D,VTL"],
  ["","Hallelujakören","","","PWT"],
  ["","Efter konserten","Eleverna går till sina omklädningsrum;Fika/matsäck","",""]]},
-{h:"Mellan & Konsert 2",sub:"18.00",rows:[
+{h:"Mellan & Konsert 2",sub:"18.00",lane:"Gemensamt",rows:[
  ["17.00","Information hjälpföräldrar","","",""],
  ["17.55","Ställa sig i ordning","","",""],
- ["18.00","Konsert 2","Som konsert 1 ovan","",""]]},
+ ["18.00","Konsert 2","Som konsert 1 ovan","","","19.30?"]]},
 {h:"Efter",rows:[
  ["","Rummen i ordning","Klassföreståndare/hjälpföräldrar ser till att klassens rum är i ordning när vi lämnar kyrkan","",""],
  ["","Återställa stolhögar","Vaktmästaren visar hur det ska göras","","Styrelsen"]]}
@@ -274,20 +303,59 @@ function card(t,showPhase){
 
 // Tid "13.00", "ca 15.05" eller "13.00–13.23" → minuter (starttid)
 const mins=t=>{const m=/(\d{1,2})\.(\d{2})/.exec(t);return m?+m[1]*60+ +m[2]:null};
+let smode="lista";try{smode=localStorage.getItem("lucia-smode")||"lista"}catch(e){}
+const PX=3,T0=12*60,T1=19*60+30; // 3 px per minut, axel 12:00–19:30
 function schemaView(){
   const now=new Date(),today=now.toLocaleDateString("sv-SE")===SCHEMA_DATE,nm=now.getHours()*60+now.getMinutes();
   // Markera senast passerade tidpunkt som "nu" (bara på konsertdagen)
   let cur=-1;
   if(today){const ts=SCHEMA.flatMap(x=>x.rows.map(r=>mins(r[0]))).filter(x=>x!=null&&x<=nm);if(ts.length)cur=Math.max(...ts)}
+  const seg=`<div class="seg" role="group" aria-label="Visning">${[["lista","Lista"],["tid","Tidslinje"]].map(([k,l])=>`<button data-smode="${k}" aria-pressed="${smode===k}">${l}</button>`).join("")}</div>`;
+  const head=`<div class="bar"><h2>Körschema</h2>${seg}</div><p class="snote">${esc(SCHEMA_NOTE)}</p>`;
+  if(smode==="tid")return head+timeline(today,nm);
   const list=v=>v?v.split(";").map(x=>`<li>${esc(x)}</li>`).join(""):"";
-  return `<div class="bar"><h2>Körschema</h2></div><p class="snote">${esc(SCHEMA_NOTE)}</p>`+SCHEMA.map(sec=>
-    `<section class="psec"><h3><span>${esc(sec.h)}</span>${sec.sub?`<small>${esc(sec.sub)}</small>`:""}</h3>`+
-    sec.rows.map(([t,n,d,m,w])=>{
+  return head+SCHEMA.map((sec,si)=>
+    `<section class="psec" id="s${si}"><h3><span>${esc(sec.h)}</span>${sec.sub?`<small>${esc(sec.sub)}</small>`:""}</h3>`+
+    sec.rows.map(([t,n,d,m,w],ri)=>{
       const now=cur>=0&&mins(t)===cur;
-      return `<div class="srow${now?" now":""}"><div class="st">${esc(t)}</div><div><div class="sn">${esc(n)}</div>`+
+      return `<div class="srow${now?" now":""}" id="s${si}r${ri}"><div class="st">${esc(t)}</div><div><div class="sn">${esc(n)}</div>`+
         (d?`<ul>${list(d)}</ul>`:"")+(m?`<div class="sm">${esc(m)}</div>`:"")+
         (w?`<div class="ppl">${w.split(",").map(p=>`<span class="chip">${esc(p.trim())}</span>`).join("")}</div>`:"")+`</div></div>`}).join("")+
     `</section>`).join("");
+}
+// Sluttid från "13.00–13.23"
+const endOf=t=>{const m=/–\s*(\d{1,2})\.(\d{2})/.exec(t);return m?+m[1]*60+ +m[2]:null};
+function timeline(today,nm){
+  // 1. Samla block per kolumn (lane)
+  const lanes=[];const by={};
+  SCHEMA.forEach((sec,si)=>{
+    if(!sec.lane)return;
+    if(!by[sec.lane]){by[sec.lane]=[];lanes.push(sec.lane)}
+    const L=by[sec.lane];
+    (sec.tl||[]).forEach(([a,b,n])=>L.push({s:mins(a),e:mins(b),unc:b.endsWith("?"),n,t:a,ref:"s"+si,big:1}));
+    if(sec.tl)return;
+    sec.rows.forEach((r,ri)=>{const st=mins(r[0]);if(st==null)return;
+      const e=r[5]?mins(r[5]):endOf(r[0]);
+      L.push({s:st,e,unc:!!r[5]&&r[5].endsWith("?"),n:r[1],t:r[0].replace(/^ca /,"~"),ref:`s${si}r${ri}`,big:r[1].startsWith("Konsert")})});
+  });
+  // 2. Saknas sluttid: till nästa starttid i samma kolumn (max 45 min), annars 15 min
+  for(const k of lanes){const L=by[k].sort((a,b)=>a.s-b.s);
+    const starts=[...new Set(L.map(x=>x.s))];
+    for(const x of L){if(x.e==null){const nx=starts.find(v=>v>x.s);x.e=nx?Math.min(nx,x.s+45):x.s+15}}
+    // Block med samma starttid delar bredden
+    for(const x of L){const same=L.filter(y=>y.s===x.s&&!y.big===!x.big);x.col=same.indexOf(x);x.n2=same.length;
+      // Små block som krockar med ett stort (konsert) läggs ovanpå dess högra del
+      if(x.big)L.filter(y=>!y.big&&y.s<x.e&&y.e>x.s).forEach(y=>{y.over=1;x.ov=1;y.e=Math.min(y.e,y.s+10)})}
+  }
+  const y=m=>(m-T0)*PX,H=y(T1);
+  let ax="";for(let m=T0;m<=T1;m+=30)ax+=`<span class="${m%60?"":"h"}" style="top:${y(m)}px">${String(m/60|0).padStart(2,"0")}.${m%60?"30":"00"}</span>`;
+  const nowLine=today&&nm>=T0&&nm<=T1?`<div class="tlnow" style="top:${y(nm)}px"></div>`:"";
+  const cols=lanes.map(k=>`<div class="tll"><h4>${esc(k)}</h4><div class="tlb" style="height:${H}px">`+
+    by[k].map(x=>{const on=today&&nm>=x.s&&nm<x.e,past=today&&nm>=x.e;
+      return `<a class="tb${x.big?" big":""}${x.ov?" ov":""}${x.unc?" unc":""}${on?" on":""}${past?" past":""}" href="#schema" data-ref="${x.ref}" title="${esc(x.t+" "+x.n+(x.unc?" (sluttid ej angiven)":""))}" style="top:${y(x.s)}px;height:${Math.max(y(x.e)-y(x.s),14)}px;${x.over?"left:45%;width:55%;z-index:1":`left:${x.col/x.n2*100}%;width:${100/x.n2}%`}"><div><b>${esc(x.t)}</b>${esc(x.n)}</div></a>`}).join("")+
+    nowLine+`</div></div>`).join("");
+  return `<div class="tlw"><div class="tl"><div class="tlax"><h4 style="height:34px;margin:0"></h4><div class="tlb" style="height:${H}px">${ax}</div></div>${cols}</div></div>`+
+    `<p class="tlfoot">Tryck på ett block för detaljer i listan. Streckad nederkant = sluttid ej angiven. Rader utan klockslag (t.ex. styckena i konserten och återställningen efteråt) finns i listan.</p>`;
 }
 function render(){
   const v=viewOf();
@@ -334,6 +402,11 @@ function render(){
 }
 
 document.getElementById("main").addEventListener("click",e=>{
+  const sm=e.target.closest("button[data-smode]");
+  if(sm){smode=sm.dataset.smode;try{localStorage.setItem("lucia-smode",smode)}catch(e){}render();return}
+  const tb=e.target.closest("a.tb");
+  if(tb){e.preventDefault();smode="lista";try{localStorage.setItem("lucia-smode",smode)}catch(e){}render();
+    const el=document.getElementById(tb.dataset.ref);if(el){el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1700)}return}
   const b=e.target.closest("button[data-id]");if(!b)return;
   const id=b.dataset.id,s=+b.dataset.s,cur=st[id];
   if(cur&&cur.s===s)delete st[id];
